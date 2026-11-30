@@ -425,7 +425,8 @@ public sealed class LibraryView : UserControl, IKeyPage
         {
             int i = _grid.Children.IndexOf(old);
             var fresh = Cell(p, i + 1);
-            _grid.Children[i] = fresh;
+            _grid.Children.RemoveAt(i);
+            _grid.Children.Insert(i, fresh);
             _cells[p] = fresh;
             HighlightCells();
         }
